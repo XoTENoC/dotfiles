@@ -1,5 +1,7 @@
 # .gitignore
 
+/.dots
+
 # Ingore all other plugins in /config/tmux/plugins
 /configs/tmux/plugins
 !/configs/tmux/plugins/tpm

@@ -1,0 +1,5 @@
+dotfiles_dir = "dotfiles"
+
+[settings.dots]
+alacritty = { source = "configs/alacritty", target = ".config/alacritty" }
+tmux  = { source = "configs/tmux", target = ".config/tmux" }
