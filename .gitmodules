@@ -1,6 +1,0 @@
-[submodule "configs/plugins/tpm"]
-	path = configs/plugins/tpm
-	url = https://github.com/XoTENoC/tpm
-[submodule "configs/tmux/plugins/tpm"]
-	path = configs/tmux/plugins/tpm
-	url = https://github.com/XoTENoC/tpm

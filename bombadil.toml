@@ -1,5 +1,10 @@
 dotfiles_dir = "dotfiles"
 
+[settings]
+posthooks = [
+  "test -f ~/.tmux/plugins/tpm/tpm || git clone https://github.com/XoTENoC/tpm ~/.tmux/plugins/tpm",
+]
+
 [settings.dots]
 alacritty = { source = "configs/alacritty", target = ".config/alacritty" }
-tmux  = { source = "configs/tmux", target = ".config/tmux" }
+tmux = { source = "configs/tmux/tmux.conf", target = ".tmux.conf" }
