@@ -8,3 +8,4 @@ posthooks = [
 [settings.dots]
 alacritty = { source = "configs/alacritty", target = ".config/alacritty" }
 tmux = { source = "configs/tmux/tmux.conf", target = ".tmux.conf" }
+nvim = { source = "configs/nvim", target = ".config/nvim" }

@@ -6,10 +6,10 @@ general.live_config_reload = true
 
 [window]
 decorations = "None"
-padding = { x = 0, y = 0}
-dynamic_padding = false
+padding = { x = 5, y = 5}
+dynamic_padding = true
 resize_increments = true
-startup_mode = "Fullscreen"
+startup_mode = "Windowed"
 title = "Terminal"
 
 [[keyboard.bindings]]
