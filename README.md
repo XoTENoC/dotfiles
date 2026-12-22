@@ -19,3 +19,7 @@ install the dotsfiles with
 ```bash
 bombadil install
 ```
+
+## Obsidian
+
+Not linked by bombadil. To install it into a vault, follow [configs/obsidian/README.md](configs/obsidian/README.md).
