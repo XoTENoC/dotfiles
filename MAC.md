@@ -1,6 +1,6 @@
 # Setting up these dotfiles on macOS
 
-This repo sets up three tools: **Alacritty** (terminal), **tmux** and **Neovim** (LazyVim).
+This repo sets up four tools: **Alacritty** (terminal), **tmux**, **Neovim** (LazyVim) and the **Herdr** app.
 [toml-bombadil](https://github.com/oknozor/toml-bombadil) links the configs into place.
 
 ## 1. Install the tools
@@ -42,11 +42,36 @@ bombadil link                 # creates the symlinks
 | `configs/alacritty` | `~/.config/alacritty` |
 | `configs/tmux/tmux.conf` | `~/.tmux.conf` |
 | `configs/nvim` | `~/.config/nvim` |
+| `configs/herdr/*` | individual files in `~/.config/herdr-app/` (see below) |
 
 If any of those already exist on the Mac, move them aside first
 (e.g. `mv ~/.config/nvim ~/.config/nvim.bak`), or bombadil won't replace them.
 
 The post-hook clones tpm (tmux plugin manager) into `~/.tmux/plugins/tpm`.
+
+### Herdr
+
+Herdr keeps its whole UI in `~/.config/herdr-app/` and rewrites most of that folder itself
+(state, `data/`, `frame/`, `AGENTS.md`, the mods it ships). So only the files that are yours
+are in `configs/herdr/`, and each one is linked on its own:
+
+- `settings.json`, `keys.json`
+- `layouts/`: mac-native, mac-native-dark, mac-native-glass, herdr-glass (plus previews)
+- `themes/`: atom-one-dark, herdr-glass
+- `mods/`: the 17 custom mods those layouts use (`mac-native-*`, `herdr-glass-*`, `better-changes`, `agent-context`)
+- `backgrounds/` (used by `herdr-glass-bg`)
+
+Install Herdr itself from its own installer (not Homebrew). Run `bombadil link` **before**
+opening Herdr the first time; otherwise Herdr writes its own `settings.json`/`keys.json`
+and you must move them aside first.
+
+When you change settings inside Herdr, it may save over the symlink with a plain file.
+If `ls -l ~/.config/herdr-app/settings.json` no longer shows an arrow, copy the file
+back into `configs/herdr/` and run `bombadil link` again.
+
+When you add a new mod or layout of your own, copy it into `configs/herdr/` and add a
+line for it to `bombadil.toml`. Never put a mod Herdr ships (`agents`, `tabs`, `pane`,
+`win98`, ...) in here: Herdr renames edited shipped mods to `<name>-edited`.
 
 ## 3. First run
 

@@ -9,3 +9,35 @@ posthooks = [
 alacritty = { source = "configs/alacritty", target = ".config/alacritty" }
 tmux = { source = "configs/tmux/tmux.conf", target = ".tmux.conf" }
 nvim = { source = "configs/nvim", target = ".config/nvim" }
+
+# Herdr: only user-owned files. Herdr rewrites the rest of ~/.config/herdr-app (state, shipped mods, frame/, AGENTS.md).
+herdr-settings = { source = "configs/herdr/settings.json", target = ".config/herdr-app/settings.json" }
+herdr-keys = { source = "configs/herdr/keys.json", target = ".config/herdr-app/keys.json" }
+herdr-backgrounds = { source = "configs/herdr/backgrounds", target = ".config/herdr-app/backgrounds" }
+herdr-themes-atom-one-dark-json = { source = "configs/herdr/themes/atom-one-dark.json", target = ".config/herdr-app/themes/atom-one-dark.json" }
+herdr-themes-herdr-glass-json = { source = "configs/herdr/themes/herdr-glass.json", target = ".config/herdr-app/themes/herdr-glass.json" }
+herdr-layouts-herdr-glass-json = { source = "configs/herdr/layouts/herdr-glass.json", target = ".config/herdr-app/layouts/herdr-glass.json" }
+herdr-layouts-herdr-glass-svg = { source = "configs/herdr/layouts/herdr-glass.svg", target = ".config/herdr-app/layouts/herdr-glass.svg" }
+herdr-layouts-mac-native-dark-json = { source = "configs/herdr/layouts/mac-native-dark.json", target = ".config/herdr-app/layouts/mac-native-dark.json" }
+herdr-layouts-mac-native-dark-png = { source = "configs/herdr/layouts/mac-native-dark.png", target = ".config/herdr-app/layouts/mac-native-dark.png" }
+herdr-layouts-mac-native-glass-json = { source = "configs/herdr/layouts/mac-native-glass.json", target = ".config/herdr-app/layouts/mac-native-glass.json" }
+herdr-layouts-mac-native-glass-png = { source = "configs/herdr/layouts/mac-native-glass.png", target = ".config/herdr-app/layouts/mac-native-glass.png" }
+herdr-layouts-mac-native-json = { source = "configs/herdr/layouts/mac-native.json", target = ".config/herdr-app/layouts/mac-native.json" }
+herdr-layouts-mac-native-png = { source = "configs/herdr/layouts/mac-native.png", target = ".config/herdr-app/layouts/mac-native.png" }
+herdr-mods-agent-context = { source = "configs/herdr/mods/agent-context", target = ".config/herdr-app/mods/agent-context" }
+herdr-mods-better-changes = { source = "configs/herdr/mods/better-changes", target = ".config/herdr-app/mods/better-changes" }
+herdr-mods-herdr-glass-agents = { source = "configs/herdr/mods/herdr-glass-agents", target = ".config/herdr-app/mods/herdr-glass-agents" }
+herdr-mods-herdr-glass-bg = { source = "configs/herdr/mods/herdr-glass-bg", target = ".config/herdr-app/mods/herdr-glass-bg" }
+herdr-mods-herdr-glass-chrome = { source = "configs/herdr/mods/herdr-glass-chrome", target = ".config/herdr-app/mods/herdr-glass-chrome" }
+herdr-mods-herdr-glass-pane = { source = "configs/herdr/mods/herdr-glass-pane", target = ".config/herdr-app/mods/herdr-glass-pane" }
+herdr-mods-herdr-glass-spaces = { source = "configs/herdr/mods/herdr-glass-spaces", target = ".config/herdr-app/mods/herdr-glass-spaces" }
+herdr-mods-herdr-glass-status = { source = "configs/herdr/mods/herdr-glass-status", target = ".config/herdr-app/mods/herdr-glass-status" }
+herdr-mods-herdr-glass-tabs = { source = "configs/herdr/mods/herdr-glass-tabs", target = ".config/herdr-app/mods/herdr-glass-tabs" }
+herdr-mods-herdr-glass-toast = { source = "configs/herdr/mods/herdr-glass-toast", target = ".config/herdr-app/mods/herdr-glass-toast" }
+herdr-mods-mac-native-agents = { source = "configs/herdr/mods/mac-native-agents", target = ".config/herdr-app/mods/mac-native-agents" }
+herdr-mods-mac-native-chrome = { source = "configs/herdr/mods/mac-native-chrome", target = ".config/herdr-app/mods/mac-native-chrome" }
+herdr-mods-mac-native-pane = { source = "configs/herdr/mods/mac-native-pane", target = ".config/herdr-app/mods/mac-native-pane" }
+herdr-mods-mac-native-spaces = { source = "configs/herdr/mods/mac-native-spaces", target = ".config/herdr-app/mods/mac-native-spaces" }
+herdr-mods-mac-native-status = { source = "configs/herdr/mods/mac-native-status", target = ".config/herdr-app/mods/mac-native-status" }
+herdr-mods-mac-native-tabs = { source = "configs/herdr/mods/mac-native-tabs", target = ".config/herdr-app/mods/mac-native-tabs" }
+herdr-mods-mac-native-toast = { source = "configs/herdr/mods/mac-native-toast", target = ".config/herdr-app/mods/mac-native-toast" }
