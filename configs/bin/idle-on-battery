@@ -1,0 +1,13 @@
+#!/bin/sh
+# Called by Noctalia idle customCommands. Does nothing while plugged in.
+[ "$(cat /sys/class/power_supply/AC/online 2>/dev/null)" = 1 ] && exit 0
+case "$1" in
+  lock)
+    noctalia msg session lock
+    sleep 1
+    niri msg action power-off-monitors ;;
+  suspend)
+    noctalia msg session lock
+    sleep 1
+    systemctl suspend ;;
+esac

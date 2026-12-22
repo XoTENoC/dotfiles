@@ -41,3 +41,12 @@ herdr-mods-mac-native-spaces = { source = "configs/herdr/mods/mac-native-spaces"
 herdr-mods-mac-native-status = { source = "configs/herdr/mods/mac-native-status", target = ".config/herdr-app/mods/mac-native-status" }
 herdr-mods-mac-native-tabs = { source = "configs/herdr/mods/mac-native-tabs", target = ".config/herdr-app/mods/mac-native-tabs" }
 herdr-mods-mac-native-toast = { source = "configs/herdr/mods/mac-native-toast", target = ".config/herdr-app/mods/mac-native-toast" }
+
+# Desktop (Arch + niri). Linked straight into configs/ like herdr, so live edits land in the repo.
+niri = { source = "configs/niri", target = ".config/niri" }
+# Noctalia v5: only the hand-written layer. GUI changes go to ~/.local/state/noctalia/settings.toml (not tracked).
+noctalia-config = { source = "configs/noctalia/config.toml", target = ".config/noctalia/config.toml" }
+noctalia-palettes = { source = "configs/noctalia/palettes", target = ".config/noctalia/palettes" }
+# After linking on a new machine, run `hyprwhspr setup` (systemd unit, model, uinput rule) and `hyprwhspr noctalia install` (bar plugin).
+hyprwhspr = { source = "configs/hyprwhspr", target = ".config/hyprwhspr" }
+idle-on-battery = { source = "configs/bin/idle-on-battery", target = ".local/bin/idle-on-battery" }

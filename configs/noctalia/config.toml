@@ -1,0 +1,148 @@
+# Noctalia v5 config, converted from the v4 settings.json (v4.7.7).
+# Lives in the hand-written layer: ~/.config/noctalia/config.toml
+# GUI changes land in ~/.local/state/noctalia/settings.toml and win over this file.
+# Check with: noctalia config validate ~/.config/noctalia/config.toml
+#
+# Each section says where its values come from:
+#   (v4)          value you had changed in v4
+#   (v4 default)  v4's default, kept because v5's default is different
+#   (new)         a change made on purpose, not carried over from v4
+
+# ── Shell ────────────────────────────────────────────────────────────────────
+[shell]
+avatar_path = "~/Pictures/Profile Pic/41539419.jpg" # (v4) general.avatarImage
+font_family = "sans-serif"                          # (v4) ui.fontDefault = "Sans Serif"
+
+[shell.screen_corners]
+enabled = true # (v4) general.showScreenCorners + forceBlackScreenCorners
+size    = 13   # (v4) screenRadiusRatio 0.65 x 20 px
+
+[accessibility]
+ui_scale = 0.95 # (v4) general.scaleRatio. Note: in v5 this doesn't scale the bar.
+
+# ── Theme ────────────────────────────────────────────────────────────────────
+# (v4) colorSchemes.predefinedScheme = "Dracula", darkMode = true.
+# v5's built-in Dracula is the same palette as v4 colors.json.
+# source = "builtin" and mode = "dark" are already the v5 defaults.
+[theme]
+builtin = "Dracula"
+# To switch to the converted custom scheme:
+# source         = "custom"
+# custom_palette = "Catppuccin Frappe Blue"
+
+# (v4) templates.activeTemplates: niri, gtk, cava are built in; fuzzel, yazi,
+# discord, pywalfox are community templates.
+[theme.templates]
+builtin_ids   = ["niri", "cava", "gtk3", "gtk4"]
+community_ids = ["fuzzel", "yazi", "discord", "pywalfox"]
+
+# ── Wallpaper ────────────────────────────────────────────────────────────────
+[wallpaper]
+directory  = "~/Pictures/Wallpapers" # (v4) wallpaper.directory
+fill_color = "#414559"               # (v4) wallpaper.fillColor
+transition = ["fade"]                # (v4) wallpaper.transitionType
+
+# The wallpaper every monitor showed in v4 (DP-2, DP-3, eDP-1). Picking one in the UI
+# saves it to settings.toml, and that wins over this.
+[wallpaper.default]
+path = "~/Pictures/Wallpapers/s3ivcgw49q5i1.png"
+
+# ── Lock screen ──────────────────────────────────────────────────────────────
+[lockscreen]
+blur_intensity = 1.0 # (v4) general.lockScreenBlur = 1
+
+# ── Location / weather ───────────────────────────────────────────────────────
+# (v4 default) v4 found your location from your IP address ("Adelaide").
+# weather.enabled is already true by default in v5.
+[location]
+auto_locate = true
+
+# ── Idle ─────────────────────────────────────────────────────────────────────
+# (v4) idle: screen off after 3600 s; lock and suspend timeouts off; two custom commands.
+# Defining any behavior replaces v5's built-in lock and screen-off entries.
+[idle.behavior.screen-off]
+timeout = 3600
+action  = "screen_off"
+
+[idle.behavior.battery-lock]
+timeout = 120
+action  = "command"
+command = "~/.local/bin/idle-on-battery lock"
+
+[idle.behavior.battery-suspend]
+timeout = 300
+action  = "command"
+command = "~/.local/bin/idle-on-battery suspend"
+
+# ── Plugins ──────────────────────────────────────────────────────────────────
+# (new) hyprwhspr bar widget. `hyprwhspr noctalia install` puts the plugin in
+# ~/.local/share/noctalia/plugins/noctwhspr; listing it here keeps it enabled.
+[plugins]
+enabled = ["goodroot/noctwhspr"]
+
+# ── Bar ──────────────────────────────────────────────────────────────────────
+# Naming the bar "default" replaces v5's built-in bar instead of adding a second one.
+[bar.default]
+start  = ["launcher", "cpu", "temp", "ram", "active_window", "media"]  # v4 left (SystemMonitor split into 3 sysmon widgets)
+center = ["workspaces", "clock"]                                       # v4 center
+end    = [
+  "goodroot/noctwhspr:status", # (new) hyprwhspr widget, just left of the tray
+  "tray",
+  "notifications",
+  "battery",
+  "volume",
+  "brightness",
+  "control-center",
+]
+# (v4 default) v4's "simple" bar: full width, 0.93 opacity, widgets in capsules
+margin_ends        = 0
+background_opacity = 0.93
+capsule            = true
+
+# (v4) bar.rightClickAction = "none". v5 opens the Control Center on right-click unless this is bound.
+[bar.default.dead_zone.actions]
+right = "none"
+
+# ── Widgets ──────────────────────────────────────────────────────────────────
+# (v4) Launcher useDistroLogo = true. v5 has no distro-logo option, so this uses the Arch logo file.
+[widget.launcher]
+custom_image = "/usr/share/pixmaps/archlinux-logo.svg"
+
+# (v4) Clock formatHorizontal / tooltipFormat = "HH:mm ddd, dd MMM"
+[widget.clock]
+format         = "{:%H:%M %a, %d %b}"
+tooltip_format = "{:%H:%M %a, %d %b}"
+
+# (new) OpenWhispr pin removed, so pinned stays at its default [].
+# (v4 default) v4 tray used a drawer and showed passive items.
+[widget.tray]
+drawer       = true
+hide_passive = false
+
+# (v4 default) Workspace showLabelsOnlyWhenOccupied = true
+[widget.workspaces]
+labels_only_when_occupied = true
+
+# (v4 default) Battery displayMode = "graphic-clean": battery shape, no percentage
+[widget.battery]
+display_mode = "graphic"
+show_label   = false
+
+# (v4 default) Volume / Brightness displayMode = "onhover"
+[widget.volume]
+peek = true
+
+[widget.brightness]
+peek = true
+
+# (v4 default) MediaMini: hideMode "hidden", showArtistFirst, maxWidth 145, scrollingMode "hover"
+[widget.media]
+hide_when_no_media = true
+artist_first       = true
+max_length         = 145
+title_scroll       = "on_hover"
+
+# (v4 default) ActiveWindow: maxWidth 145, scrollingMode "hover"
+[widget.active_window]
+max_length   = 145
+title_scroll = "on_hover"

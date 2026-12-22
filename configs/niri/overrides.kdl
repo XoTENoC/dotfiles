@@ -1,0 +1,12 @@
+// Overrides Noctalia's bright purple focus ring with a thin, muted one.
+layout {
+    focus-ring {
+        width 1
+        active-color "#6c7086"
+    }
+}
+
+// Draw the focus ring as an outline only, so it doesn't fill in behind transparent windows.
+window-rule {
+    draw-border-with-background false
+}
