@@ -50,3 +50,5 @@ noctalia-palettes = { source = "configs/noctalia/palettes", target = ".config/no
 # After linking on a new machine, run `hyprwhspr setup` (systemd unit, model, uinput rule) and `hyprwhspr noctalia install` (bar plugin).
 hyprwhspr = { source = "configs/hyprwhspr", target = ".config/hyprwhspr" }
 idle-on-battery = { source = "configs/bin/idle-on-battery", target = ".local/bin/idle-on-battery" }
+# Current wallpaper; Noctalia config.toml points at this path.
+wallpaper = { source = "configs/wallpapers/s3ivcgw49q5i1.png", target = "Pictures/Wallpapers/s3ivcgw49q5i1.png" }
